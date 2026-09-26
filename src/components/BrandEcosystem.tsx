@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Building2, Sparkles, GraduationCap, Cpu } from 'lucide-react';
+import { Building2 } from 'lucide-react';
 
 export function BrandEcosystem() {
   return (
