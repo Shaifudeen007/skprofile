@@ -62,6 +62,10 @@
   .pause-animation {
     animation-play-state: paused !important;
   }
+
+  .animate-glare-sweep {
+    animation: glare 4s ease-in-out forwards;
+  }
 }
 
 @keyframes spin-reverse {
@@ -83,10 +87,10 @@
 }
 
 @keyframes glare {
-  0% {
-    transform: translateX(-100%) skewX(-12deg);
+  0%, 20% {
+    transform: translateX(-150%) skewX(-20deg) scale(1.5);
   }
-  100% {
-    transform: translateX(100%) skewX(-12deg);
+  80%, 100% {
+    transform: translateX(150%) skewX(-20deg) scale(1.5);
   }
 }

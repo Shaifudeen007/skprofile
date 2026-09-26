@@ -30,14 +30,18 @@ export function Footer() {
           
           {/* Brand & Description */}
           <div className="lg:col-span-4 pr-8">
-            <a href="#home" className="text-2xl font-bold font-sans tracking-wide text-foreground mb-6 inline-block">
+            <a href="#home" className="text-2xl font-bold font-sans tracking-wide text-foreground mb-6 inline-flex items-center gap-0">
               {(() => {
                 const name = companyInfo.shortName.toUpperCase();
                 if (name.startsWith('SK ')) {
                   return (
                     <>
-                      <span className="animate-text-glare bg-[linear-gradient(110deg,#D4AF37,45%,#FFF,55%,#D4AF37)] bg-[length:200%_auto] text-transparent bg-clip-text">SK</span>
-                      <span>{name.substring(2)}</span>
+                      <img 
+                        src="/SK LOGO.png" 
+                        alt="SK" 
+                        className="h-32 w-auto object-contain" 
+                      />
+                      <span className="-ml-2">{name.substring(3)} Pvt. Ltd.</span>
                     </>
                   );
                 }

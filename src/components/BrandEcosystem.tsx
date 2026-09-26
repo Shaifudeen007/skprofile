@@ -48,10 +48,10 @@ export function BrandEcosystem() {
             <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 md:w-48 text-center group cursor-pointer">
               <div className="animate-orbit-reverse group-hover/orbit:pause-animation">
                 <a href="https://skbeautyverse.com" target="_blank" rel="noopener noreferrer" className="block relative">
-                  <div className="w-14 h-14 md:w-16 md:h-16 bg-card border border-primary/30 rounded-full mx-auto mb-3 md:mb-4 shadow-lg flex items-center justify-center group-hover:scale-110 group-hover:border-primary group-hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all duration-300 group-hover:-translate-y-2 relative bg-background">
-                    <Sparkles className="w-5 h-5 md:w-6 md:h-6 text-primary" />
+                  <div className="w-20 h-20 md:w-24 md:h-24 bg-card border border-primary/30 rounded-full mx-auto mb-3 md:mb-4 shadow-lg flex items-center justify-center group-hover:scale-110 group-hover:border-primary group-hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all duration-300 group-hover:-translate-y-2 relative bg-background overflow-hidden p-2">
+                    <img src="/SK LOGO.png" alt="Salon Logo" className="w-full h-full object-contain scale-110" />
                   </div>
-                  <span className="font-mono text-[10px] md:text-sm tracking-widest font-bold text-foreground group-hover:text-primary transition-colors bg-card px-2 py-1 rounded">SALON</span>
+                  <span className="font-mono text-[9px] md:text-[10px] tracking-widest font-bold text-foreground group-hover:text-primary transition-colors leading-tight block bg-card px-2 py-1 rounded mx-auto w-max">SK KOREAN LUXURY<br/>UNISEX SALON</span>
                   <p className="text-[10px] md:text-[11px] text-foreground/60 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:block absolute w-full -bottom-8 font-medium">Premium experiences</p>
                 </a>
               </div>
@@ -61,8 +61,8 @@ export function BrandEcosystem() {
             <div className="absolute top-[75%] left-[93.3%] -translate-x-1/2 -translate-y-1/2 w-40 md:w-48 text-center group cursor-pointer">
               <div className="animate-orbit-reverse group-hover/orbit:pause-animation">
                 <a href="https://skinternationalinstitute.com" target="_blank" rel="noopener noreferrer" className="block relative">
-                  <div className="w-14 h-14 md:w-16 md:h-16 bg-card border border-primary/30 rounded-full mx-auto mb-3 md:mb-4 shadow-lg flex items-center justify-center group-hover:scale-110 group-hover:border-primary group-hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all duration-300 group-hover:-translate-y-2 relative bg-background">
-                    <GraduationCap className="w-5 h-5 md:w-6 md:h-6 text-primary" />
+                  <div className="w-20 h-20 md:w-24 md:h-24 bg-card border border-primary/30 rounded-full mx-auto mb-3 md:mb-4 shadow-lg flex items-center justify-center group-hover:scale-110 group-hover:border-primary group-hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all duration-300 group-hover:-translate-y-2 relative bg-background overflow-hidden p-1">
+                    <img src="/Academy_Logo-removebg-preview.png" alt="Academy Logo" className="w-full h-full object-contain scale-110" />
                   </div>
                   <span className="font-mono text-[9px] md:text-[10px] tracking-widest font-bold text-foreground group-hover:text-primary transition-colors leading-tight block bg-card px-2 py-1 rounded mx-auto w-max">SK INTERNATIONAL<br/>INSTITUTE</span>
                   <p className="text-[10px] md:text-[11px] text-foreground/60 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:block absolute w-full -bottom-8 font-medium">Professional education</p>
@@ -74,8 +74,8 @@ export function BrandEcosystem() {
             <div className="absolute top-[75%] left-[6.7%] -translate-x-1/2 -translate-y-1/2 w-40 md:w-48 text-center group cursor-pointer">
               <div className="animate-orbit-reverse group-hover/orbit:pause-animation">
                 <a href="https://skkoreantechnologies.com" target="_blank" rel="noopener noreferrer" className="block relative">
-                  <div className="w-14 h-14 md:w-16 md:h-16 bg-card border border-primary/30 rounded-full mx-auto mb-3 md:mb-4 shadow-lg flex items-center justify-center group-hover:scale-110 group-hover:border-primary group-hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all duration-300 group-hover:-translate-y-2 relative bg-background">
-                    <Cpu className="w-5 h-5 md:w-6 md:h-6 text-primary" />
+                  <div className="w-20 h-20 md:w-24 md:h-24 bg-card border border-primary/30 rounded-full mx-auto mb-3 md:mb-4 shadow-lg flex items-center justify-center group-hover:scale-110 group-hover:border-primary group-hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all duration-300 group-hover:-translate-y-2 relative bg-background overflow-hidden p-1">
+                    <img src="/ChatGPT Image Jul 31, 2026, 11_39_50 AM.png" alt="Aesthetic Technologies Logo" className="w-full h-full object-contain scale-110" />
                   </div>
                   <span className="font-mono text-[9px] md:text-[10px] tracking-widest font-bold text-foreground group-hover:text-primary transition-colors leading-tight block bg-card px-2 py-1 rounded mx-auto w-max">SK KOREAN AESTHETIC<br/>TECHNOLOGIES</span>
                   <p className="text-[10px] md:text-[11px] text-foreground/60 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:block absolute w-full -bottom-8 font-medium">Advanced equipment</p>

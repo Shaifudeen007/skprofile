@@ -5,7 +5,12 @@ import { companyInfo } from '../data/company';
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('theme') !== 'light';
+    }
+    return true;
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,10 +19,9 @@ export function Navbar() {
     window.addEventListener('scroll', handleScroll);
     
     // Initialize theme
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-      setIsDark(true);
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
       document.documentElement.classList.add('dark');
     }
     
@@ -52,14 +56,18 @@ export function Navbar() {
       }`}
     >
       <div className="container mx-auto px-6 max-w-7xl flex items-center justify-between">
-        <a href="#home" className="text-xl font-bold font-sans tracking-wide text-foreground">
+        <a href="#home" className="text-base sm:text-lg md:text-xl font-bold font-sans tracking-wide text-foreground flex items-center gap-0 whitespace-nowrap">
           {(() => {
             const name = companyInfo.shortName.toUpperCase();
             if (name.startsWith('SK ')) {
               return (
                 <>
-                  <span className="animate-text-glare bg-[linear-gradient(110deg,#D4AF37,45%,#FFF,55%,#D4AF37)] bg-[length:200%_auto] text-transparent bg-clip-text">SK</span>
-                  <span>{name.substring(2)}</span>
+                  <img 
+                    src="/SK LOGO.png" 
+                    alt="SK" 
+                    className="h-16 md:h-24 w-auto object-contain -my-4 md:-my-8 shrink-0" 
+                  />
+                  <span className="-ml-1 truncate">{name.substring(3)} Pvt. Ltd.</span>
                 </>
               );
             }

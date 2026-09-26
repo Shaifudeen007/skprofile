@@ -67,38 +67,44 @@ export function CompanyIntro() {
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12 max-w-4xl w-full">
             <div className="group relative overflow-hidden rounded-xl bg-card border border-border/50">
               <div className="aspect-[4/5] relative overflow-hidden bg-muted">
-                {/* Placeholder image holder */}
-                <div className="w-full h-full flex flex-col items-center justify-center bg-background/50 border border-border/50 transition-transform duration-700 group-hover:scale-105">
-                  <div className="w-16 h-16 rounded-full bg-border/30 mb-4 flex items-center justify-center">
-                    <svg className="w-8 h-8 text-foreground/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <span className="text-foreground/40 font-mono text-xs uppercase tracking-widest">Image Placeholder</span>
-                </div>
+                <motion.div 
+                  initial={{ x: "-150%", skewX: -20, scale: 1.5 }}
+                  whileInView={{ x: "150%" }}
+                  transition={{ duration: 1.2, ease: "easeInOut", delay: 0.8 }}
+                  viewport={{ once: true }}
+                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent z-20 pointer-events-none"
+                ></motion.div>
+                <img 
+                  src="/1000100024.jpg.jpeg" 
+                  alt="Karthick" 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90 transition-opacity duration-300"></div>
                 <div className="absolute bottom-0 left-0 p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                   <h4 className="text-white text-2xl font-serif font-medium mb-1">Karthick</h4>
-                  <p className="text-primary text-sm font-mono tracking-wider uppercase">Founder & Director</p>
+                  <p className="text-primary text-sm font-mono tracking-wider uppercase">Founder</p>
                 </div>
               </div>
             </div>
             
             <div className="group relative overflow-hidden rounded-xl bg-card border border-border/50">
               <div className="aspect-[4/5] relative overflow-hidden bg-muted">
-                {/* Placeholder image holder */}
-                <div className="w-full h-full flex flex-col items-center justify-center bg-background/50 border border-border/50 transition-transform duration-700 group-hover:scale-105">
-                  <div className="w-16 h-16 rounded-full bg-border/30 mb-4 flex items-center justify-center">
-                    <svg className="w-8 h-8 text-foreground/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <span className="text-foreground/40 font-mono text-xs uppercase tracking-widest">Image Placeholder</span>
-                </div>
+                <motion.div 
+                  initial={{ x: "-150%", skewX: -20, scale: 1.5 }}
+                  whileInView={{ x: "150%" }}
+                  transition={{ duration: 1.2, ease: "easeInOut", delay: 1.2 }}
+                  viewport={{ once: true }}
+                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent z-20 pointer-events-none"
+                ></motion.div>
+                <img 
+                  src="/Screenshot 2026-09-17 173251.png" 
+                  alt="Sushmitha Karthick" 
+                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" 
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90 transition-opacity duration-300"></div>
                 <div className="absolute bottom-0 left-0 p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                   <h4 className="text-white text-2xl font-serif font-medium mb-1">Sushmitha Karthick</h4>
-                  <p className="text-primary text-sm font-mono tracking-wider uppercase">Co-Founder & Director</p>
+                  <p className="text-primary text-sm font-mono tracking-wider uppercase">Chairman & Chief Marketing Officer</p>
                 </div>
               </div>
             </div>

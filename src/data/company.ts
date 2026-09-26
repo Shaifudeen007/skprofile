@@ -23,7 +23,7 @@ export const companyInfo = {
 export const brands = [
   {
     id: "salon",
-    name: "Salon",
+    name: "SK Korean Luxury Unisex Salon",
     category: "BEAUTY • SALON • EXPERIENCE",
     description: "Premium beauty destinations delivering luxury salon experiences and personalized care for every client.",
     image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=1200",

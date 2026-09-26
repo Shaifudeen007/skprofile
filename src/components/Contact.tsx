@@ -99,7 +99,7 @@ export function Contact() {
                   className="w-full px-4 py-3 bg-background border border-border rounded-md focus:outline-none focus:border-primary transition-colors text-foreground"
                 >
                   <option value="">Select a Brand...</option>
-                  <option value="salon">Salon Services</option>
+                  <option value="salon">SK Korean Luxury Unisex Salon</option>
                   <option value="academy">SK International Institute</option>
                   <option value="machines">SK Korean Aesthetic Technologies</option>
                   <option value="other">General / Corporate</option>

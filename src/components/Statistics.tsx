@@ -1,5 +1,45 @@
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { companyInfo } from '../data/company';
+import { useEffect, useState, useRef } from 'react';
+
+function CountUp({ value }: { value: string }) {
+  const match = value.match(/(\d+)(.*)/);
+  if (!match) return <>{value}</>;
+
+  const targetNumber = parseInt(match[1], 10);
+  const suffix = match[2] || '';
+  
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  useEffect(() => {
+    if (isInView) {
+      const duration = 2000;
+      const startTime = performance.now();
+      
+      const updateCount = (currentTime: number) => {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        
+        setCount(Math.floor(easeProgress * targetNumber));
+        
+        if (progress < 1) {
+          requestAnimationFrame(updateCount);
+        }
+      };
+      
+      requestAnimationFrame(updateCount);
+    }
+  }, [isInView, targetNumber]);
+
+  return (
+    <span ref={ref}>
+      {count}{suffix}
+    </span>
+  );
+}
 
 export function Statistics() {
   return (
@@ -16,7 +56,7 @@ export function Statistics() {
               className="flex flex-col items-center"
             >
               <span className="text-4xl md:text-5xl font-light font-serif text-foreground mb-3 tracking-tight">
-                {stat.value}
+                <CountUp value={stat.value} />
               </span>
               <span className="text-xs font-mono font-medium tracking-widest text-primary uppercase">
                 {stat.label}
