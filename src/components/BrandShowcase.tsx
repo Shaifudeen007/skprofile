@@ -1,6 +1,23 @@
 import { motion } from 'framer-motion';
 import { brands } from '../data/company';
 
+const InstagramIcon = ({ className }: { className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  </svg>
+);
+
 export function BrandShowcase() {
   return (
     <section id="brands" className="py-24 lg:py-32 bg-background">
@@ -63,13 +80,29 @@ export function BrandShowcase() {
                     {brand.description}
                   </p>
                   
-                  <a 
-                    href={brand.href}
-                    className="inline-flex items-center text-sm font-semibold text-white uppercase tracking-wider group/btn"
-                  >
-                    <span className="mr-3">Explore {brand.name}</span>
-                    <span className="w-8 h-px bg-white/30 group-hover/btn:bg-primary group-hover/btn:w-12 transition-all duration-300"></span>
-                  </a>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <a 
+                      href={brand.href}
+                      className="inline-flex items-center text-sm font-semibold text-white uppercase tracking-wider group/btn"
+                    >
+                      <span className="mr-3">Explore {brand.name}</span>
+                      <span className="w-8 h-px bg-white/30 group-hover/btn:bg-primary group-hover/btn:w-12 transition-all duration-300"></span>
+                    </a>
+                    
+                    {/* @ts-ignore */}
+                    {brand.instagram && (
+                      <a 
+                        href={brand.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center text-white/70 hover:text-primary transition-colors mt-2 sm:mt-0 bg-white/10 hover:bg-white/20 p-2.5 rounded-full backdrop-blur-md"
+                        title="Follow on Instagram"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <InstagramIcon className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
               

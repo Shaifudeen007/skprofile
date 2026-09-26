@@ -60,13 +60,13 @@ export function Hero() {
             
             <div className="relative overflow-hidden rounded-xl border border-white/10 shadow-xl">
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
-              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=600" alt="Professional Education" className="w-full h-full object-cover" />
+              <img src="/image.png" alt="Professional Education" className="w-full h-full object-cover" />
               <span className="absolute bottom-4 left-4 z-20 text-white font-mono text-xs tracking-widest">02 SK INTERNATIONAL INSTITUTE</span>
             </div>
             
             <div className="relative overflow-hidden rounded-xl border border-white/10 shadow-xl">
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
-              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600" alt="Beauty Equipment" className="w-full h-full object-cover" />
+              <img src="/image copy.png" alt="Beauty Equipment" className="w-full h-full object-cover" />
               <span className="absolute bottom-4 left-4 z-20 text-white font-mono text-xs tracking-widest">03 SK KOREAN AESTHETIC TECHNOLOGIES</span>
             </div>
           </div>

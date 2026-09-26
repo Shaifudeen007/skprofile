@@ -16,7 +16,8 @@ export const companyInfo = {
     { value: "10+", label: "Years of Experience" },
     { value: "3", label: "Specialized Brands" },
     { value: "500+", label: "Customers" },
-    { value: "100+", label: "Professionals Trained" }
+    { value: "100+", label: "Professionals Trained" },
+    { value: "100+", label: "Machines Installed" }
   ]
 };
 
@@ -27,23 +28,26 @@ export const brands = [
     category: "BEAUTY • SALON • EXPERIENCE",
     description: "Premium beauty destinations delivering luxury salon experiences and personalized care for every client.",
     image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=1200",
-    href: "https://skbeautyverse.com"
+    href: "https://skbeautyverse.com",
+    instagram: "https://www.instagram.com/skkoreanluxuryunisexsalon/"
   },
   {
     id: "academy",
     name: "SK International Institute",
     category: "EDUCATION • TRAINING • CAREER",
     description: "Industry-leading professional training empowering the next generation of beauty and wellness experts.",
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1200",
-    href: "https://skinternationalinstitute.com"
+    image: "/image.png",
+    href: "https://skinternationalinstitute.com",
+    instagram: "https://www.instagram.com/skbeautyverseacademy/"
   },
   {
     id: "machines",
     name: "SK Korean Aesthetic Technologies",
     category: "EQUIPMENT • TECHNOLOGY • INNOVATION",
     description: "Advanced beauty technology and professional equipment engineered for modern salon environments.",
-    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1200",
-    href: "https://skkoreantechnologies.com"
+    image: "/image copy.png",
+    href: "https://skkoreantechnologies.com",
+    instagram: "https://www.instagram.com/skkoreanaesthetictechnologies/"
   }
 ];
 
