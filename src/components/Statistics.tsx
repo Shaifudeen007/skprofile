@@ -53,7 +53,11 @@ export function Statistics() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               key={index} 
-              className="flex flex-col items-center"
+              className={`flex flex-col items-center ${
+                index === companyInfo.stats.length - 1 && companyInfo.stats.length % 2 !== 0 
+                  ? 'col-span-2 md:col-span-1' 
+                  : ''
+              }`}
             >
               <span className="text-4xl md:text-5xl font-semibold font-jakarta text-foreground mb-3 tracking-tight">
                 <CountUp value={stat.value} />

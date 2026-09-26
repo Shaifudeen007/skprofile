@@ -81,7 +81,7 @@ export function Navbar() {
             <a 
               key={link.name} 
               href={link.href}
-              className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors"
+              className="text-sm font-medium text-white hover:text-primary transition-colors"
             >
               {link.name}
             </a>
@@ -131,7 +131,7 @@ export function Navbar() {
               <a 
                 key={link.name} 
                 href={link.href}
-                className="text-lg font-medium text-foreground/80 hover:text-primary transition-colors"
+                className="text-lg font-medium text-white hover:text-primary transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {link.name}
