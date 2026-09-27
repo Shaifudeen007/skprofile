@@ -3,18 +3,16 @@ import { companyInfo } from '../data/company';
 import { useEffect, useState, useRef } from 'react';
 
 function CountUp({ value }: { value: string }) {
-  const match = value.match(/(\d+)(.*)/);
-  if (!match) return <>{value}</>;
-
-  const targetNumber = parseInt(match[1], 10);
-  const suffix = match[2] || '';
-  
   const [count, setCount] = useState(0);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
+  const match = value.match(/(\d+)(.*)/);
+  const targetNumber = match ? parseInt(match[1], 10) : null;
+  const suffix = match ? match[2] : '';
+
   useEffect(() => {
-    if (isInView) {
+    if (isInView && targetNumber !== null) {
       const duration = 2000;
       const startTime = performance.now();
       
@@ -33,6 +31,8 @@ function CountUp({ value }: { value: string }) {
       requestAnimationFrame(updateCount);
     }
   }, [isInView, targetNumber]);
+
+  if (!match) return <>{value}</>;
 
   return (
     <span ref={ref}>

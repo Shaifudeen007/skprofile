@@ -60,13 +60,32 @@ export function Contact() {
           >
             <h3 className="text-2xl font-serif font-medium text-foreground mb-8">Send an Enquiry</h3>
             
-            <form className="space-y-6">
+            <form 
+              className="space-y-6"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const formData = new FormData(e.currentTarget);
+                const name = formData.get('name') as string;
+                const phone = formData.get('phone') as string;
+                const email = formData.get('email') as string;
+                const interest = formData.get('interest') as string;
+                const message = formData.get('message') as string;
+                
+                const whatsappNumber = companyInfo.whatsapp.replace(/[^0-9]/g, '');
+                const whatsappMessage = `*New Enquiry from Website*\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Email:* ${email}\n*Interest:* ${interest}\n*Message:* ${message}`;
+                const encodedMessage = encodeURIComponent(whatsappMessage);
+                
+                window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+              }}
+            >
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label htmlFor="name" className="text-sm font-medium text-foreground/80">Name</label>
                   <input 
                     type="text" 
                     id="name" 
+                    name="name"
+                    required
                     className="w-full px-4 py-3 bg-background border border-border rounded-md focus:outline-none focus:border-primary transition-colors"
                     placeholder="John Doe"
                   />
@@ -76,6 +95,8 @@ export function Contact() {
                   <input 
                     type="tel" 
                     id="phone" 
+                    name="phone"
+                    required
                     className="w-full px-4 py-3 bg-background border border-border rounded-md focus:outline-none focus:border-primary transition-colors"
                     placeholder="+1 234 567 8900"
                   />
@@ -87,6 +108,7 @@ export function Contact() {
                 <input 
                   type="email" 
                   id="email" 
+                  name="email"
                   className="w-full px-4 py-3 bg-background border border-border rounded-md focus:outline-none focus:border-primary transition-colors"
                   placeholder="john@example.com"
                 />
@@ -96,13 +118,15 @@ export function Contact() {
                 <label htmlFor="interest" className="text-sm font-medium text-foreground/80">Area of Interest</label>
                 <select 
                   id="interest"
+                  name="interest"
+                  required
                   className="w-full px-4 py-3 bg-background border border-border rounded-md focus:outline-none focus:border-primary transition-colors text-foreground"
                 >
                   <option value="">Select a Brand...</option>
-                  <option value="salon">SK Korean Luxury Unisex Salon</option>
-                  <option value="academy">SK International Institute</option>
-                  <option value="machines">SK Korean Aesthetic Technologies</option>
-                  <option value="other">General / Corporate</option>
+                  <option value="SK Korean Luxury Unisex Salon">SK Korean Luxury Unisex Salon</option>
+                  <option value="SK International Institute">SK International Institute</option>
+                  <option value="SK Korean Aesthetic Technologies">SK Korean Aesthetic Technologies</option>
+                  <option value="General / Corporate">General / Corporate</option>
                 </select>
               </div>
               
@@ -110,6 +134,8 @@ export function Contact() {
                 <label htmlFor="message" className="text-sm font-medium text-foreground/80">Message</label>
                 <textarea 
                   id="message" 
+                  name="message"
+                  required
                   rows={4}
                   className="w-full px-4 py-3 bg-background border border-border rounded-md focus:outline-none focus:border-primary transition-colors resize-none"
                   placeholder="How can we help you?"

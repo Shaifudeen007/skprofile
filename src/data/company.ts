@@ -15,7 +15,7 @@ export const companyInfo = {
   stats: [
     { value: "10+", label: "Years of Experience" },
     { value: "3", label: "Specialized Brands" },
-    { value: "500+", label: "Customers" },
+    { value: "1000+", label: "Customers" },
     { value: "100+", label: "Professionals Trained" },
     { value: "100+", label: "Machines Installed" }
   ]
