@@ -13,11 +13,11 @@ export const companyInfo = {
     facebook: "#"
   },
   stats: [
-    { value: "10+", label: "Years of Experience" },
+    { value: "4+", label: "Years of Experience" },
     { value: "3", label: "Specialized Brands" },
-    { value: "1000+", label: "Customers" },
-    { value: "100+", label: "Professionals Trained" },
-    { value: "100+", label: "Machines Installed" }
+    { value: "2500+", label: "Customers" },
+    { value: "500+", label: "Professionals Trained" },
+    { value: "150+", label: "Machines Installed" }
   ]
 };
 
@@ -27,7 +27,7 @@ export const brands = [
     name: "SK Korean Luxury Unisex Salon",
     category: "BEAUTY • SALON • EXPERIENCE",
     description: "Premium beauty destinations delivering luxury salon experiences and personalized care for every client.",
-    image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=1200",
+    image: "/salon-cover.jpeg",
     href: "https://skbeautyverse.com",
     instagram: "https://www.instagram.com/skkoreanluxuryunisexsalon/"
   },

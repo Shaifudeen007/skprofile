@@ -54,7 +54,7 @@ export function Hero() {
           <div className="relative w-full h-full grid grid-cols-2 grid-rows-2 gap-4">
             <div className="row-span-2 relative overflow-hidden rounded-xl border border-white/10 shadow-2xl">
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
-              <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=800" alt="Premium Salon" className="w-full h-full object-cover" />
+              <img src="/salon-cover.jpeg" alt="Premium Salon" className="w-full h-full object-cover" />
               <span className="absolute bottom-6 left-6 z-20 text-white font-mono text-sm tracking-widest">01 SK KOREAN LUXURY UNISEX SALON</span>
             </div>
             
