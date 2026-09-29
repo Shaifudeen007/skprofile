@@ -80,6 +80,9 @@ export function Footer() {
                   {companyInfo.email}
                 </a>
               </li>
+              <li className="text-foreground/70 text-sm pt-2">
+                Monday - Saturday: 9:00 AM - 6:00 PM
+              </li>
             </ul>
           </div>
           

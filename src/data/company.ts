@@ -3,7 +3,7 @@ export const companyInfo = {
   shortName: "SK Beauty Verse",
   description: "A forward-thinking company bringing together premium salon experiences, professional education and advanced beauty equipment under one vision.",
   address: "48/102 , Angalamman Kovil st,\nChoolai , Chennai - 600 012",
-  phones: ["+91 86103 45830", "+91 744 888 5802"],
+  phones: ["+91 86103 45830", "+91 744 888 5802", "+91 744 888 5806"],
   email: "skbeautyverse@gmail.com",
   whatsapp: "+918610345830",
   hours: "Monday - Friday: 9:00 AM - 6:00 PM",
