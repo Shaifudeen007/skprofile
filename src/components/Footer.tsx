@@ -1,7 +1,11 @@
 import { companyInfo, brands } from '../data/company';
 
 
-export function Footer() {
+interface FooterProps {
+  onNavigate?: (path: string, hash?: string) => void;
+}
+
+export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="bg-background pt-20 pb-10 border-t border-border">
       <div className="container mx-auto px-6 max-w-7xl">
@@ -36,10 +40,25 @@ export function Footer() {
           <div className="lg:col-span-2">
             <h4 className="font-semibold text-foreground mb-6">Navigation</h4>
             <ul className="space-y-4">
-              {['Home', 'About', 'Our Brands', 'Services', 'Contact'].map((item) => (
-                <li key={item}>
-                  <a href={`#${item.toLowerCase().replace(' ', '-')}`} className="text-foreground/70 hover:text-primary transition-colors text-sm">
-                    {item}
+              {[
+                { label: 'Home', path: '/', hash: '#home' },
+                { label: 'About', path: '/', hash: '#about' },
+                { label: 'Our Brands', path: '/', hash: '#brands' },
+                { label: 'Services', path: '/', hash: '#services' },
+                { label: 'Investors', path: '/investors' },
+                { label: 'Contact', path: '/', hash: '#contact' },
+              ].map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.path === '/investors' ? '/investors' : item.hash}
+                    onClick={(e) => {
+                      if (!onNavigate) return;
+                      e.preventDefault();
+                      onNavigate(item.path, item.hash);
+                    }}
+                    className="text-foreground/70 hover:text-primary transition-colors text-sm"
+                  >
+                    {item.label}
                   </a>
                 </li>
               ))}

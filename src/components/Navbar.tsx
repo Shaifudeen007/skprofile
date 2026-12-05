@@ -2,7 +2,12 @@ import { useState, useEffect } from 'react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { companyInfo } from '../data/company';
 
-export function Navbar() {
+interface NavbarProps {
+  currentPath?: string;
+  onNavigate?: (path: string, hash?: string) => void;
+}
+
+export function Navbar({ currentPath = '/', onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(() => {
@@ -40,12 +45,27 @@ export function Navbar() {
   };
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Our Brands', href: '#brands' },
-    { name: 'Services', href: '#services' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '#home', path: '/' },
+    { name: 'About', href: '#about', path: '/' },
+    { name: 'Our Brands', href: '#brands', path: '/' },
+    { name: 'Services', href: '#services', path: '/' },
+    { name: 'Investors', href: '/investors', path: '/investors' },
+    { name: 'Contact', href: '#contact', path: '/' },
   ];
+
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    link: { href: string; path: string }
+  ) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    if (link.path === '/investors') {
+      onNavigate('/investors');
+    } else {
+      onNavigate('/', link.href);
+    }
+  };
 
   return (
     <header 
@@ -56,7 +76,16 @@ export function Navbar() {
       }`}
     >
       <div className="container mx-auto px-6 max-w-7xl flex items-center justify-between">
-        <a href="#home" className="text-base sm:text-lg md:text-xl font-bold font-sans tracking-wide text-foreground flex items-center gap-0 whitespace-nowrap">
+        <a
+          href="/"
+          onClick={(e) => {
+            if (onNavigate) {
+              e.preventDefault();
+              onNavigate('/', '#home');
+            }
+          }}
+          className="text-base sm:text-lg md:text-xl font-bold font-sans tracking-wide text-foreground flex items-center gap-0 whitespace-nowrap"
+        >
           {(() => {
             const name = companyInfo.shortName.toUpperCase();
             if (name.startsWith('SK ')) {
@@ -77,15 +106,23 @@ export function Navbar() {
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center space-x-8">
-          {navLinks.map((link) => (
-            <a 
-              key={link.name} 
-              href={link.href}
-              className="text-sm font-medium text-white hover:text-primary transition-colors"
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = link.path === '/investors' && currentPath === '/investors';
+            return (
+              <a
+                key={link.name}
+                href={link.path === '/investors' ? '/investors' : link.href}
+                onClick={(e) => handleLinkClick(e, link)}
+                className={`text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'text-primary font-semibold'
+                    : 'text-foreground/90 dark:text-white hover:text-primary'
+                }`}
+              >
+                {link.name}
+              </a>
+            );
+          })}
           
           {/* Theme Toggle Button */}
           <button 
@@ -97,10 +134,19 @@ export function Navbar() {
           </button>
           
           <a 
-            href="#contact"
+            href={currentPath === '/investors' ? '#investor-inquiry' : '#contact'}
+            onClick={(e) => {
+              if (!onNavigate) return;
+              e.preventDefault();
+              if (currentPath === '/investors') {
+                onNavigate('/investors', '#investor-inquiry');
+              } else {
+                onNavigate('/', '#contact');
+              }
+            }}
             className="px-6 py-2.5 bg-primary text-black font-semibold text-sm rounded-md hover:brightness-110 transition-all"
           >
-            Enquire Now
+            {currentPath === '/investors' ? 'Invest With Us' : 'Enquire Now'}
           </a>
         </nav>
 
@@ -127,22 +173,41 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div className="absolute top-full left-0 right-0 bg-background border-b border-border md:hidden">
           <nav className="flex flex-col p-6 space-y-4">
-            {navLinks.map((link) => (
-              <a 
-                key={link.name} 
-                href={link.href}
-                className="text-lg font-medium text-white hover:text-primary transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = link.path === '/investors' && currentPath === '/investors';
+              return (
+                <a
+                  key={link.name}
+                  href={link.path === '/investors' ? '/investors' : link.href}
+                  className={`text-lg font-medium transition-colors ${
+                    isActive
+                      ? 'text-primary font-semibold'
+                      : 'text-foreground/90 dark:text-white hover:text-primary'
+                  }`}
+                  onClick={(e) => handleLinkClick(e, link)}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
             <a 
-              href="#contact"
+              href={currentPath === '/investors' ? '#investor-inquiry' : '#contact'}
               className="px-6 py-3 bg-primary text-black font-semibold text-center rounded-md hover:brightness-110 transition-all mt-4"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  setMobileMenuOpen(false);
+                  if (currentPath === '/investors') {
+                    onNavigate('/investors', '#investor-inquiry');
+                  } else {
+                    onNavigate('/', '#contact');
+                  }
+                } else {
+                  setMobileMenuOpen(false);
+                }
+              }}
             >
-              Enquire Now
+              {currentPath === '/investors' ? 'Invest With Us' : 'Enquire Now'}
             </a>
           </nav>
         </div>
